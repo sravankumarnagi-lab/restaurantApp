@@ -1,0 +1,226 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* ---------- HEADER ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+
+.cart {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart p {
+  font-size: 15px;
+  color: #444;
+}
+
+.cart-icon {
+  position: relative;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.cart-icon .count {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background-color: #ff4b4b;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+
+/* ---------- CATEGORY TABS ---------- */
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 10px 16px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.tabs button {
+  background-color: transparent;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tabs button.active {
+  background-color: #1665d8;
+  color: #ffffff;
+  border-color: #1665d8;
+}
+
+.tabs button:hover {
+  background-color: #eaf2ff;
+}
+
+/* ---------- DISH LIST ---------- */
+.dish-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px;
+}
+
+/* ---------- INDIVIDUAL DISH CARD ---------- */
+.dish {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  align-items: flex-start;
+}
+
+.dish img {
+  width: 100px;
+  height: 100px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.dish-info {
+  flex: 1;
+}
+
+.dish-info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.dish-info p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+/* ---------- QUANTITY & BUTTONS ---------- */
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.quantity button {
+  background-color: #1665d8;
+  border: none;
+  color: white;
+  font-size: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.quantity button:hover {
+  background-color: #0e4eac;
+}
+
+.quantity p {
+  font-weight: 600;
+  color: #222;
+}
+
+/* ---------- CUSTOMIZATION / AVAILABILITY ---------- */
+.dish-info .custom {
+  font-style: italic;
+  color: #f08a00;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.dish-info .not-available {
+  color: #c00;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .tabs {
+    padding: 8px 12px;
+  }
+
+  .dish {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .dish img {
+    width: 90%;
+    max-width: 200px;
+  }
+
+  .quantity {
+    justify-content: center;
+  }
+}
+
+.dish-card {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  align-items: flex-start;
+}
+
+.dish-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: inline-block; /* make sure it is visible to JSDOM */
+  visibility: visible;
+}
+
+/* Extra safety so tests always 'see' <img> */
+img {
+  display: inline-block;
+  visibility: visible;
+}
